@@ -1,0 +1,88 @@
+body {
+  background: radial-gradient(circle at top, #0d0f14 0%, #000 100%);
+  color: #e0d6ff;
+  font-family: 'Orbitron', sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.logo {
+  width: 140px;
+  margin-top: 20px;
+  filter: drop-shadow(0 0 6px #9f05c5);
+}
+
+.main-title {
+  font-size: 3em;
+  margin-bottom: 5px;
+  text-shadow: 0 0 15px #9f05c5, 0 0 30px #502989;
+  letter-spacing: 2px;
+  color: #9f05c5;
+}
+
+.subtitle {
+  font-size: 1.2em;
+  color: #caa9ff;
+  margin-bottom: 30px;
+  text-shadow: 0 0 6px #693699;
+}
+
+header {
+  padding: 40px 0 20px;
+  border-bottom: 2px solid #9f05c5;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+main {
+  padding: 40px 20px;
+}
+
+.kibana-panel iframe {
+  border-radius: 14px;
+  box-shadow: 0 0 35px #9f05c5;
+  transition: transform 0.3s ease-in-out;
+  background-color: #000;
+}
+
+.kibana-panel iframe:hover {
+  transform: scale(1.01);
+}
+
+.attack-log {
+  margin-top: 50px;
+  background: linear-gradient(145deg, #1a0f2f, #0d0a1c);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 0 20px #502989;
+  transition: box-shadow 0.4s ease-in-out;
+}
+
+.attack-log:hover {
+  box-shadow: 0 0 30px #9f05c5;
+}
+
+.attack-log h2 {
+  margin-bottom: 20px;
+  font-size: 1.8em;
+  color: #9f05c5;
+  text-shadow: 0 0 8px #9f05c5;
+}
+
+#latest-attacks p {
+  margin: 6px 0;
+  font-size: 1em;
+  color: #f3eaff;
+  text-shadow: 0 0 3px #693699;
+}
+
+footer {
+  padding: 20px;
+  border-top: 2px solid #9f05c5;
+  font-size: 0.95em;
+  color: #aaa;
+  background-color: rgba(0, 0, 0, 0.65);
+  text-shadow: 0 0 4px #502989;
+}

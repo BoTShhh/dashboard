@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Irfan's Arena Observatory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at top, #0f0f0f, #000);
+      color: #00ffcc;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    header {
+      padding: 30px;
+      background-color: rgba(0,0,0,0.85);
+      border-bottom: 2px solid #00ffcc;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      background-color: #111;
+      border-bottom: 2px solid #00ffcc;
+    }
+
+    .tab-button {
+      padding: 15px 30px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #00ffcc;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 5px #00ffcc;
+    }
+
+    .tab-button:hover,
+    .tab-button.active {
+      background-color: #222;
+      color: #00ffff;
+      font-weight: bold;
+      box-shadow: inset 0 -2px 0 #00ffff;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 20px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    #welcome-msg {
+      padding: 60px 20px;
+      font-size: 1.2em;
+      color: #bbb;
+    }
+
+    pre {
+      width: 100%;
+      max-height: 750px;
+      overflow-y: auto;
+      text-align: left;
+      background-color: #000;
+      padding: 15px;
+      box-shadow: 0 0 20px #00ffcc;
+      border-radius: 8px;
+      color: #00ffcc;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    iframe {
+      width: 100%;
+      height: 750px;
+      border: none;
+      background-color: #000;
+      box-shadow: 0 0 20px #00ffcc;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #777;
+      background-color: rgba(0,0,0,0.85);
+      border-top: 2px solid #00ffcc;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🔥 Irfan’s Arena Observatory 🔥</h1>
+    <p>Cyber Threats vs Esports Defense Grid</p>
+  </header>
+
+  <div class="tab-buttons">
+    <button class="tab-button" onclick="showTab('cowrie')">Cowrie Logs</button>
+    <button class="tab-button" onclick="showTab('es')">Elasticsearch Logs</button>
+  </div>
+
+  <div id="welcome-msg">
+    <h2>Welcome to the Arena Monitor</h2>
+    <p>Select a dashboard tab to view real-time honeypot telemetry.</p>
+  </div>
+
+  <!-- Cowrie Logs -->
+  <div id="cowrie" class="tab-content">
+    <pre id="cowrie-logs">Loading Cowrie logs...</pre>
+  </div>
+
+  <!-- Elasticsearch Logs -->
+  <div id="es" class="tab-content">
+    <iframe
+      src="https://honeypot.local:5062/es/latest"
+      title="Elasticsearch Dashboard">
+    </iframe>
+  </div>
+
+  <footer>
+    Built with 🛡️ Flask • Kibana • T-Pot • © Irfan 2025
+  </footer>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      event.target.classList.add('active');
+
+      const welcome = document.getElementById("welcome-msg");
+      if (welcome) welcome.style.display = "none";
+    }
+
+    // Fetch readable Cowrie logs from Flask API
+    function loadCowrieLogs() {
+      fetch("/api/cowrie")
+        .then(response => response.json())
+        .then(data => {
+          const box = document.getElementById("cowrie-logs");
+          if (data.error) {
+            box.textContent = "Error fetching logs: " + data.error;
+            return;
+          }
+
+          // Format each log nicely
+          const lines = data.map(entry => {
+            const time = entry._time_myt || entry.timestamp || "";
+            const src = entry._src || "";
+            let msg = "";
+            if (entry.eventid && entry.eventid.startsWith("cowrie.login")) {
+              msg = `Login attempt: ${entry._username}/${entry._password}`;
+            } else {
+              msg = entry.message || JSON.stringify(entry);
+            }
+            return `[${time}] From ${src}: ${msg}`;
+          });
+
+          box.textContent = lines.join("\n");
+        })
+        .catch(err => {
+          document.getElementById("cowrie-logs").textContent = "Error loading logs.";
+        });
+    }
+
+    // Load once on page open
+    loadCowrieLogs();
+
+    // Refresh every 30 seconds
+    setInterval(loadCowrieLogs, 30000);
+  </script>
+</body>
+</html>
